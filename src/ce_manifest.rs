@@ -106,6 +106,25 @@ fn ce_build_profile(abc_sha256: &str) -> Option<CeBuildProfile> {
             keyboard_qname: "_-x3N",
             entity_layout: layout,
         })
+    } else if abc_sha256.eq_ignore_ascii_case(
+        crate::live::runtime::entity_layout::BUILD_27349014_GAMEPLAY_ABC_SHA256,
+    ) {
+        Some(CeBuildProfile {
+            gameplay_abc_sha256:
+                crate::live::runtime::entity_layout::BUILD_27349014_GAMEPLAY_ABC_SHA256,
+            entity_qname: "Entity",
+            game_type_qname: "_-63d",
+            camera_qname: "_-t4Q",
+            power_object_qname: "_-O4h",
+            power_handler_qname: "_-t2E",
+            game_settings_qname: "_-r1M",
+            held_item_qname: "_-U6E",
+            // Entity +0x388 `_-02v` (0xA8); +0x380 is an unrelated 0x70 `_-I4k`.
+            input_controller_qname: "_-02v",
+            // InputController +0x70 `_-x3N` (0x78), backrefs typed `_-02v`/GameType.
+            keyboard_qname: "_-x3N",
+            entity_layout: layout,
+        })
     } else {
         None
     }
@@ -508,6 +527,8 @@ pub fn generate(args: &GenerateCeManifestArgs) -> Result<(), Box<dyn std::error:
             "GameStats",
             if profile.gameplay_abc_sha256
                 == crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256
+                || profile.gameplay_abc_sha256
+                    == crate::live::runtime::entity_layout::BUILD_27349014_GAMEPLAY_ABC_SHA256
             {
                 0x120u64
             } else {
@@ -2382,15 +2403,17 @@ pub fn generate_ct(args: &GenerateCeTableArgs) -> Result<(), Box<dyn std::error:
     let e_game_backref = l.game_backref;
 
     let g = l.game_layout();
-    let gameplay_pool_index = if l.gameplay_abc_sha256
+        let gameplay_pool_index = if l.gameplay_abc_sha256
         == crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256
     {
         // 668 is a BattlePass popup pool on this build; gameplay moved to 670.
         670
-    } else if l.gameplay_abc_sha256 == BUILD_25942757_GAMEPLAY_ABC_SHA256 {
-        668
+    } else if l.gameplay_abc_sha256
+        == crate::live::runtime::entity_layout::BUILD_27349014_GAMEPLAY_ABC_SHA256
+    {
+        681
     } else {
-        646
+        ...
     };
     let item_id_offset = l.item_id_offset();
     let g_settings = g.settings;

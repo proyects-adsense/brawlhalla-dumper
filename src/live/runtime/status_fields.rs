@@ -383,6 +383,8 @@ pub fn capture_match_life_settings_with_layout(
     let simulation_clock_source = use_primary_clock.map(|primary| {
         if layout.gameplay_abc_sha256
             == crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256
+            || layout.gameplay_abc_sha256
+                == crate::live::runtime::entity_layout::BUILD_27349014_GAMEPLAY_ABC_SHA256
         {
             if primary {
                 "_-36y/_-356"

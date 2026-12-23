@@ -12,7 +12,7 @@ use std::path::PathBuf;
 
 /// Gameplay pool for the current supported build (26796548 / ABC 8771a971).
 /// Other builds are rejected by the fingerprint and ABC-hash gates in ce-rebind.
-const CURRENT_GAMEPLAY_POOL_INDEX: &str = "670";
+const CURRENT_GAMEPLAY_POOL_INDEX: &str = "681";
 
 pub fn is_double_click_launch() -> bool {
     std::env::args_os().len() == 1

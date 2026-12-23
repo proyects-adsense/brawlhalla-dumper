@@ -5777,7 +5777,7 @@ mod windows_impl {
             "build_25942757" => "_-l4X",
             // Build 8771a971: PowerHandler `_-t2E` +0xE8 is typed `_-O4h` (0x178);
             // every ActivePower field the pins read kept its 25942757 offset.
-            "build_8771a971" => "_-O4h",
+            "build_8771a971" | "build_27349014" => "_-O4h",
             other => {
                 return Err(LiveError::Other(format!(
                     "no exact combat PowerObject QName for Entity layout profile {other}"
@@ -5791,7 +5791,7 @@ mod windows_impl {
             "legacy_ee6e68" => "_-F5q",
             "scrambled_ada232" => "_-F5q",
             "build_25942757" => "_-F5N",
-            "build_8771a971" => "_-t2E",
+            "build_8771a971" | "build_27349014" => "_-t2E",
             other => {
                 return Err(LiveError::Other(format!(
                     "no exact PowerHandler QName for Entity layout profile {other}"
@@ -5805,7 +5805,7 @@ mod windows_impl {
                 "build_25942757" => ("_-64Z", "_-I3W", "_-h5a"),
                 // Keyboard is `_-x3N` (InputController +0x70; its +0x58/+0x70 backrefs
                 // are typed `_-02v`/GameType). `_-x1x` shares the 0x78 size but is unrelated.
-                "build_8771a971" => ("_-U6E", "_-r1M", "_-x3N"),
+                "build_8771a971" | "build_27349014" => ("_-U6E", "_-r1M", "_-x3N"),
                 other => {
                     return Err(LiveError::Other(format!(
                         "no exact item/settings/keyboard QNames for Entity layout profile {other}"
@@ -5845,7 +5845,7 @@ mod windows_impl {
                 game_stats: status_pin_from_catalog(
                     catalog,
                     "GameStats",
-                    if entity_layout.profile_name == "build_8771a971" {
+                    if entity_layout.profile_name == "build_8771a971" || entity_layout.profile_name == "build_27349014" {
                         0x120
                     } else {
                         0x130
@@ -6031,7 +6031,7 @@ mod windows_impl {
             // Build 25942757 shares the generic (layout-driven) provenance wording:
             // these strings are documentation of where each offset came from, not
             // inputs to any computation.
-            "scrambled_ada232" | "build_25942757" | "build_8771a971" => (
+            "scrambled_ada232" | "build_25942757" | "build_8771a971" | "build_27349014" => (
                 format!(
                     "build_scoped@0x{:X} -> position-store Number register",
                     entity_layout.velocity_x_register
@@ -6155,7 +6155,7 @@ mod windows_impl {
                     "held_item": "_-F5q._-83h@0xD0:_-s2m",
                     "held_item_type": "_-s2m._-w5D@0x48:ItemType",
                     "item_id": match entity_layout.profile_name {
-                        "build_8771a971" => "ItemType._-92Q@0xDC",
+                        "build_8771a971" | "build_27349014" => "ItemType._-92Q@0xDC",
                         "build_25942757" => "ItemType._-32f@0xDC",
                         _ => "ItemType._-L65@0xD8",
                     },
@@ -6182,12 +6182,12 @@ mod windows_impl {
                     "game_stats": status_game_stats_provenance,
                     "deaths": "GameStats._-U1G@0x8C",
                     "game_settings": match entity_layout.profile_name {
-                        "build_8771a971" => "GameType._-r1g@0x558:_-r1M",
+                        "build_8771a971" | "build_27349014" => "GameType._-r1g@0x558:_-r1M",
                         "build_25942757" => "GameType._-d3Y@0x558:_-I3W",
                         _ => "GameType._-I1j@0x540:_-71N",
                     },
                     "starting_lives": match entity_layout.profile_name {
-                        "build_8771a971" => "_-r1M._-U4N@0x28",
+                        "build_8771a971" | "build_27349014" => "_-r1M._-U4N@0x28",
                         "build_25942757" => "_-I3W._-81d@0x28",
                         _ => "_-71N._-H50@0x28",
                     },
