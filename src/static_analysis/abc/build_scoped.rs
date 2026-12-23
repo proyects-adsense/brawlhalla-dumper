@@ -42,6 +42,13 @@ pub const BUILD_8771A971_GAMEPLAY_ABC_SHA256: &str =
     "8771a9711717d9a3b32afd0c2f6424fd945ae235c012df87752361690d423e82";
 pub const BUILD_8771A971_ENTITY_QNAME: &str = "Entity";
 
+/// Build 27349014 (gameplay ABC 997eeb8c...). Pool 681. Entity keeps real name
+/// `Entity`, 282 slots, 0x638, pools 175/72/35. GameType is `_-J3J` (0x718) and
+/// CameraController is matched structurally (0xD8, 26 fields).
+pub const BUILD_27349014_GAMEPLAY_ABC_SHA256: &str =
+    "997eeb8c6e8f3358e157c6d8af0ef6e8803e824488fa2906208556a861b33307";
+pub const BUILD_27349014_ENTITY_QNAME: &str = "Entity";
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ConfirmedClassMapping {
     pub semantic_name: String,
@@ -65,6 +72,10 @@ pub fn confirmed_mappings(
 
     if input_sha256.eq_ignore_ascii_case(BUILD_8771A971_GAMEPLAY_ABC_SHA256) {
         return confirmed_mappings_8771a971(classes);
+    }
+
+    if input_sha256.eq_ignore_ascii_case(BUILD_27349014_GAMEPLAY_ABC_SHA256) {
+        return confirmed_mappings_27349014(classes);
     }
 
     if !input_sha256.eq_ignore_ascii_case(CURRENT_GAMEPLAY_ABC_SHA256) {
@@ -526,6 +537,86 @@ fn confirmed_mappings_8771a971(classes: &[AbcClassLayout]) -> Vec<ConfirmedClass
             abc_sha256: BUILD_8771A971_GAMEPLAY_ABC_SHA256.to_string(),
             evidence: vec![
                 "exact runtime-extracted ABC SHA-256 match (8771a971...)".to_string(),
+                "unique 26-field 0xD8 shape; Point@0x48, Rectangle@0x68, Number@0x98/0xA8"
+                    .to_string(),
+                "Vector.<Entity> at 0x60 and GameType reference at 0x80".to_string(),
+            ],
+        },
+    ]
+}
+
+/// Build 27349014 (gameplay ABC 997eeb8c...). Same structural rules as 8771a971:
+/// Entity keeps real name + 0x638/282/175/72/35; GameType is 0x718 with
+/// Vector.<Entity>@0x598 + Entity@0x620; CameraController is 0xD8/26 fields.
+fn confirmed_mappings_27349014(classes: &[AbcClassLayout]) -> Vec<ConfirmedClassMapping> {
+    let Some(entity) = classes.iter().find(|c| {
+        c.qname == BUILD_27349014_ENTITY_QNAME
+            && c.super_qname.as_deref() == Some("Object")
+            && c.instance_size == 0x638
+            && c.u32_count == 175
+            && c.atom_count == 72
+            && c.double_count == 35
+    }) else {
+        return Vec::new();
+    };
+
+    let Some(game_type) = classes.iter().find(|c| {
+        c.super_qname.as_deref() == Some("Object")
+            && c.instance_size == 0x718
+            && has_field(c, 0x598, "__AS3__.vec::Vector.<Entity>", PoolKind::Atom)
+            && has_field(c, 0x620, "Entity", PoolKind::Atom)
+    }) else {
+        return Vec::new();
+    };
+
+    if !has_field(entity, 0x518, &game_type.qname, PoolKind::Atom) {
+        return Vec::new();
+    }
+
+    let Some(camera) = classes.iter().find(|c| {
+        c.super_qname.as_deref() == Some("Object")
+            && c.fields.len() == 26
+            && c.instance_size == 0xD8
+            && has_field(c, 0x48, "flash.geom::Point", PoolKind::Atom)
+            && has_field(c, 0x68, "flash.geom::Rectangle", PoolKind::Atom)
+            && has_field(c, 0x98, "Number", PoolKind::Double)
+            && has_field(c, 0xA8, "Number", PoolKind::Double)
+            && has_field(c, 0x60, "__AS3__.vec::Vector.<Entity>", PoolKind::Atom)
+            && has_field(c, 0x80, &game_type.qname, PoolKind::Atom)
+    }) else {
+        return Vec::new();
+    };
+
+    vec![
+        ConfirmedClassMapping {
+            semantic_name: "Entity".to_string(),
+            runtime_qname: entity.qname.clone(),
+            status: "confirmed_for_build".to_string(),
+            abc_sha256: BUILD_27349014_GAMEPLAY_ABC_SHA256.to_string(),
+            evidence: vec![
+                "exact runtime-extracted ABC SHA-256 match (997eeb8c...)".to_string(),
+                "class is named Entity directly; instance_size=0x638; pools=175/72/35".to_string(),
+                "GameType back-reference at 0x518".to_string(),
+            ],
+        },
+        ConfirmedClassMapping {
+            semantic_name: "GameType".to_string(),
+            runtime_qname: game_type.qname.clone(),
+            status: "confirmed_for_build".to_string(),
+            abc_sha256: BUILD_27349014_GAMEPLAY_ABC_SHA256.to_string(),
+            evidence: vec![
+                "exact runtime-extracted ABC SHA-256 match (997eeb8c...)".to_string(),
+                "scrambled qname collides; matched structurally: instance_size=0x718".to_string(),
+                "roster Vector.<Entity> at 0x598 and local Entity at 0x620".to_string(),
+            ],
+        },
+        ConfirmedClassMapping {
+            semantic_name: "CameraController".to_string(),
+            runtime_qname: camera.qname.clone(),
+            status: "confirmed_for_build".to_string(),
+            abc_sha256: BUILD_27349014_GAMEPLAY_ABC_SHA256.to_string(),
+            evidence: vec![
+                "exact runtime-extracted ABC SHA-256 match (997eeb8c...)".to_string(),
                 "unique 26-field 0xD8 shape; Point@0x48, Rectangle@0x68, Number@0x98/0xA8"
                     .to_string(),
                 "Vector.<Entity> at 0x60 and GameType reference at 0x80".to_string(),
