@@ -20,6 +20,10 @@ pub const BUILD_25942757_GAMEPLAY_ABC_SHA256: &str =
 /// in Training Room: `ce-rebind` 9/9 and a 25-sample passive soak, 0 failed checks.
 pub const BUILD_8771A971_GAMEPLAY_ABC_SHA256: &str =
     "8771a9711717d9a3b32afd0c2f6424fd945ae235c012df87752361690d423e82";
+/// Build 27349014 (gameplay ABC 997eeb8c..., pool 681). Entity maintains the
+/// same field layout as 26796548 (8771a971), so the offsets carry over.
+pub const BUILD_27349014_GAMEPLAY_ABC_SHA256: &str =
+    "997eeb8c6e8f3358e157c6d8af0ef6e8803e824488fa2906208556a861b33307";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EntityLayout {
@@ -256,6 +260,54 @@ pub static ENTITY_LAYOUT_8771A971: EntityLayout = EntityLayout {
     game_backref: 0x518,
 };
 
+/// Build 27349014 (gameplay ABC 997eeb8c..., pool 681). Entity shares the same
+/// field layout as 26796548 (8771a971) because it inherits the same u32 pool
+/// permutation and atom placements.
+pub static ENTITY_LAYOUT_27349014: EntityLayout = EntityLayout {
+    profile_name: "build_27349014",
+    gameplay_abc_sha256: BUILD_27349014_GAMEPLAY_ABC_SHA256,
+    local_entity_offset: 0x620,
+    roster_offset: 0x598,
+    team_id: 0x198,
+    position_x_register: 0x19C,
+    entity_id: 0x258,
+    position_y_register: 0x3C,
+    position_store: 0x2E0,
+    damage: 0x5D8,
+    stunned_encoded: 0x1F4,
+    state_id: 0x254,
+    game_stats: 0x448,
+    stun_start_ms: 0x1A0,
+    stun_duration_ms: 0x1A4,
+    power_handler: 0x4C8,
+    collision_origin_x_register: 0x2C,
+    collision_origin_y_register: 0x54,
+    fast_falling_encoded: 0x1E4,
+    dodge_locked_encoded: 0x150,
+    post_dash: 0x7C,
+    dashing: 0xD0,
+    dash_running: 0xD4,
+    dash_jumping: 0xD8,
+    wall_slide_state: 0x148,
+    dash_id: 0x294,
+    facing_left_encoded: 0x234,
+    velocity_x_register: 0x15C,
+    velocity_y_register: 0x2CC,
+    air_jump_xor_key: 0x24,
+    dodge_active_encoded: 0x58,
+    airborne_encoded: 0x20,
+    dodge_type_id: 0x268,
+    dodge_direction_mask: 0x274,
+    air_jumps_encoded: 0x29C,
+    move_lock_u1z_encoded: 0x28,
+    move_lock_s61: 0x68,
+    move_lock_r3s: 0x80,
+    post_dash_start_ms: 0x18C,
+    input_controller: 0x388,
+    graphics_wrapper: 0x440,
+    game_backref: 0x518,
+};
+
 pub fn entity_layout_for_abc_sha256(sha256: &str) -> Option<&'static EntityLayout> {
     if sha256.eq_ignore_ascii_case(LEGACY_GAMEPLAY_ABC_SHA256) {
         Some(&LEGACY_ENTITY_LAYOUT)
@@ -265,6 +317,8 @@ pub fn entity_layout_for_abc_sha256(sha256: &str) -> Option<&'static EntityLayou
         Some(&ENTITY_LAYOUT_25942757)
     } else if sha256.eq_ignore_ascii_case(BUILD_8771A971_GAMEPLAY_ABC_SHA256) {
         Some(&ENTITY_LAYOUT_8771A971)
+    } else if sha256.eq_ignore_ascii_case(BUILD_27349014_GAMEPLAY_ABC_SHA256) {
+        Some(&ENTITY_LAYOUT_27349014)
     } else {
         None
     }
@@ -287,7 +341,9 @@ pub struct GameLayout {
 
 impl EntityLayout {
     pub fn game_layout(&self) -> GameLayout {
-        if self.gameplay_abc_sha256 == BUILD_8771A971_GAMEPLAY_ABC_SHA256 {
+        if self.gameplay_abc_sha256 == BUILD_8771A971_GAMEPLAY_ABC_SHA256
+            || self.gameplay_abc_sha256 == BUILD_27349014_GAMEPLAY_ABC_SHA256
+        {
             // Same as 25942757 except the two state bitfields, which moved +4
             // (GameType `_-43W`/`_-81u`, source-aligned at 70/70 and 269/269 votes).
             GameLayout {
@@ -337,6 +393,7 @@ impl EntityLayout {
     pub fn item_id_offset(&self) -> u64 {
         if self.gameplay_abc_sha256 == BUILD_25942757_GAMEPLAY_ABC_SHA256
             || self.gameplay_abc_sha256 == BUILD_8771A971_GAMEPLAY_ABC_SHA256
+            || self.gameplay_abc_sha256 == BUILD_27349014_GAMEPLAY_ABC_SHA256
         {
             0xDC
         } else {
@@ -484,5 +541,13 @@ mod tests {
         assert_eq!(new.clock_mode, prev.clock_mode);
         assert_eq!(new.settings, prev.settings);
         assert_eq!(new.instance_size, prev.instance_size);
+    }
+
+    #[test]
+    fn build_27349014_selects_its_own_profile() {
+        let l = entity_layout_for_abc_sha256(BUILD_27349014_GAMEPLAY_ABC_SHA256).unwrap();
+        assert_eq!(l.profile_name, "build_27349014");
+        // It mirrors 8771a971's layout, so the slots must match.
+        assert_eq!(*l, ENTITY_LAYOUT_8771A971);
     }
 }
