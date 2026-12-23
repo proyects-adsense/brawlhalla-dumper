@@ -1,0 +1,27 @@
+name: Build Brawlhalla Dumper (Windows x64)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build brawlhalla-dumper
+        run: cargo build --release --bin brawlhalla-dumper
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: brawlhalla-dumper-windows-x64
+          path: target/release/brawlhalla-dumper.exe
+          if-no-files-found: error
