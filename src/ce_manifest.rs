@@ -125,6 +125,25 @@ fn ce_build_profile(abc_sha256: &str) -> Option<CeBuildProfile> {
             keyboard_qname: "_-x3N",
             entity_layout: layout,
         })
+    } else if abc_sha256.eq_ignore_ascii_case(
+        crate::live::runtime::entity_layout::BUILD_27349014_GAMEPLAY_ABC_SHA256,
+    ) {
+        Some(CeBuildProfile {
+            gameplay_abc_sha256:
+                crate::live::runtime::entity_layout::BUILD_27349014_GAMEPLAY_ABC_SHA256,
+            entity_qname: "Entity",
+            game_type_qname: "_-63d",
+            camera_qname: "_-t4Q",
+            power_object_qname: "_-O4h",
+            power_handler_qname: "_-t2E",
+            game_settings_qname: "_-r1M",
+            held_item_qname: "_-U6E",
+            // Entity +0x388 `_-02v` (0xA8); +0x380 is an unrelated 0x70 `_-I4k`.
+            input_controller_qname: "_-02v",
+            // InputController +0x70 `_-x3N` (0x78), backrefs typed `_-02v`/GameType.
+            keyboard_qname: "_-x3N",
+            entity_layout: layout,
+        })
     } else {
         None
     }
