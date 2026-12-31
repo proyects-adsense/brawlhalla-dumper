@@ -5835,8 +5835,8 @@ mod windows_impl {
             }
             Some(CombatTypePins {
                 handler: combat_pin_from_catalog(catalog, power_handler_qname, 0x150)?,
-                power: combat_pin_from_catalog(catalog, power_object_qname, 0x178)?,
-                power_type: combat_pin_from_catalog(catalog, "PowerType", 0x5B8)?,
+                power: combat_pin_from_catalog(catalog, power_object_qname, if entity_layout.profile_name == "build_27349014" { 0x180 } else { 0x178 })?,
+                power_type: combat_pin_from_catalog(catalog, "PowerType", if entity_layout.profile_name == "build_27349014" { 0x5C0 } else { 0x5B8 })?,
                 held_item: combat_pin_from_catalog(catalog, held_item_local, 0x68)?,
                 item_type: combat_pin_from_catalog(catalog, "ItemType", 0x280)?,
             })
