@@ -585,7 +585,8 @@
                                 "_-y25@0x260",
                                 "build_scoped@0x264",
                                 "build_scoped@0x25C",
-                                "build_scoped@0x254"
+                                "build_scoped@0x254",
+                                "build_scoped@0x2B0"
                             ]
                         },
                         "stunned": {
