@@ -275,7 +275,7 @@ pub static ENTITY_LAYOUT_27349014: EntityLayout = EntityLayout {
     position_store: 0x2E0,
     damage: 0x5D8,
     stunned_encoded: 0x1F4,
-    state_id: 0x254,
+    state_id: 0x2B0,
     game_stats: 0x448,
     stun_start_ms: 0x1A0,
     stun_duration_ms: 0x1A4,

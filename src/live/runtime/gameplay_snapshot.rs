@@ -38,12 +38,12 @@ use serde::Serialize;
 use std::collections::BTreeSet;
 
 #[cfg(test)]
-pub const GAME_ENTITIES_VECTOR_OFFSET: u64 = 0x580;
+pub const GAME_ENTITIES_VECTOR_OFFSET: u64 = 0x598;
 #[cfg(test)]
-pub const GAME_CONTROLLED_ENTITY_OFFSET: u64 = 0x600;
+pub const GAME_CONTROLLED_ENTITY_OFFSET: u64 = 0x620;
 pub const CAMERA_GAME_OFFSET: u64 = 0x88;
 #[allow(dead_code)]
-pub const GAME_STATE_FLAGS_OFFSET: u64 = 0x214;
+pub const GAME_STATE_FLAGS_OFFSET: u64 = 0x21C;
 
 #[derive(Debug, Clone)]
 pub struct ExactRoot {
