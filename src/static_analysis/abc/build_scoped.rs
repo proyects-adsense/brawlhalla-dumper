@@ -573,16 +573,20 @@ fn confirmed_mappings_27349014(classes: &[AbcClassLayout]) -> Vec<ConfirmedClass
         return Vec::new();
     }
 
+    // CameraController 27349014: 0xE0 / 27 fields, todo desplazado +8 vs 8771a971.
     let Some(camera) = classes.iter().find(|c| {
         c.super_qname.as_deref() == Some("Object")
-            && c.fields.len() == 26
-            && c.instance_size == 0xD8
-            && has_field(c, 0x48, "flash.geom::Point", PoolKind::Atom)
-            && has_field(c, 0x68, "flash.geom::Rectangle", PoolKind::Atom)
-            && has_field(c, 0x98, "Number", PoolKind::Double)
-            && has_field(c, 0xA8, "Number", PoolKind::Double)
-            && has_field(c, 0x60, "__AS3__.vec::Vector.<Entity>", PoolKind::Atom)
-            && has_field(c, 0x80, &game_type.qname, PoolKind::Atom)
+            && c.fields.len() == 27
+            && c.instance_size == 0xE0
+            && has_field(c, 0x50, "flash.geom::Point", PoolKind::Atom)
+            && has_field(c, 0x40, "flash.geom::Rectangle", PoolKind::Atom)
+            && has_field(c, 0x48, "flash.geom::Rectangle", PoolKind::Atom)
+            && has_field(c, 0x58, "flash.geom::Rectangle", PoolKind::Atom)
+            && has_field(c, 0x70, "flash.geom::Rectangle", PoolKind::Atom)
+            && has_field(c, 0x78, "flash.geom::Rectangle", PoolKind::Atom)
+            && has_field(c, 0x80, "flash.geom::Rectangle", PoolKind::Atom)
+            && has_field(c, 0x68, "__AS3__.vec::Vector.<Entity>", PoolKind::Atom)
+            && has_field(c, 0x88, &game_type.qname, PoolKind::Atom)
     }) else {
         return Vec::new();
     };
@@ -606,7 +610,7 @@ fn confirmed_mappings_27349014(classes: &[AbcClassLayout]) -> Vec<ConfirmedClass
             abc_sha256: BUILD_27349014_GAMEPLAY_ABC_SHA256.to_string(),
             evidence: vec![
                 "exact runtime-extracted ABC SHA-256 match (997eeb8c...)".to_string(),
-                "scrambled qname collides; matched structurally: instance_size=0x718".to_string(),
+                "structural match: instance_size=0x718; pools=154/144/2".to_string(),
                 "roster Vector.<Entity> at 0x598 and local Entity at 0x620".to_string(),
             ],
         },
@@ -617,9 +621,8 @@ fn confirmed_mappings_27349014(classes: &[AbcClassLayout]) -> Vec<ConfirmedClass
             abc_sha256: BUILD_27349014_GAMEPLAY_ABC_SHA256.to_string(),
             evidence: vec![
                 "exact runtime-extracted ABC SHA-256 match (997eeb8c...)".to_string(),
-                "unique 26-field 0xD8 shape; Point@0x48, Rectangle@0x68, Number@0x98/0xA8"
-                    .to_string(),
-                "Vector.<Entity> at 0x60 and GameType reference at 0x80".to_string(),
+                "unique 27-field 0xE0 shape; Point@0x50, Rectangles@0x40/0x48/0x58/0x70/0x78/0x80".to_string(),
+                "Vector.<Entity>@0x68 and GameType@0x88".to_string(),
             ],
         },
     ]

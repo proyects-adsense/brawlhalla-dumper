@@ -94,8 +94,8 @@ fn ce_build_profile(abc_sha256: &str) -> Option<CeBuildProfile> {
             gameplay_abc_sha256:
                 crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256,
             entity_qname: "Entity",
-            game_type_qname: "_-63d",
-            camera_qname: "_-t4Q",
+            game_type_qname: "_-J3J",
+            camera_qname: "_-76d",
             power_object_qname: "_-O4h",
             power_handler_qname: "_-t2E",
             game_settings_qname: "_-r1M",
@@ -2403,7 +2403,7 @@ pub fn generate_ct(args: &GenerateCeTableArgs) -> Result<(), Box<dyn std::error:
     let e_game_backref = l.game_backref;
 
     let g = l.game_layout();
-    let gameplay_pool_index = if l.gameplay_abc_sha256
+        let gameplay_pool_index = if l.gameplay_abc_sha256
         == crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256
     {
         // 668 is a BattlePass popup pool on this build; gameplay moved to 670.
@@ -2412,7 +2412,7 @@ pub fn generate_ct(args: &GenerateCeTableArgs) -> Result<(), Box<dyn std::error:
         == crate::live::runtime::entity_layout::BUILD_27349014_GAMEPLAY_ABC_SHA256
     {
         681
-    } else if l.gameplay_abc_sha256 == BUILD_25942757_GAMEPLAY_ABC_SHA256 {
+    } else if l.gameplay_abc_sha256 == crate::live::runtime::entity_layout::BUILD_25942757_GAMEPLAY_ABC_SHA256 {
         668
     } else {
         646
