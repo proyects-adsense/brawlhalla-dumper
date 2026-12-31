@@ -5777,7 +5777,8 @@ mod windows_impl {
             "build_25942757" => "_-l4X",
             // Build 8771a971: PowerHandler `_-t2E` +0xE8 is typed `_-O4h` (0x178);
             // every ActivePower field the pins read kept its 25942757 offset.
-            "build_8771a971" | "build_27349014" => "_-O4h",
+            "build_8771a971" => "_-O4h",
+            "build_27349014" => "_-s1q",
             other => {
                 return Err(LiveError::Other(format!(
                     "no exact combat PowerObject QName for Entity layout profile {other}"
@@ -5791,7 +5792,8 @@ mod windows_impl {
             "legacy_ee6e68" => "_-F5q",
             "scrambled_ada232" => "_-F5q",
             "build_25942757" => "_-F5N",
-            "build_8771a971" | "build_27349014" => "_-t2E",
+            "build_8771a971" => "_-t2E",
+            "build_27349014" => "_-b5A",
             other => {
                 return Err(LiveError::Other(format!(
                     "no exact PowerHandler QName for Entity layout profile {other}"
@@ -5805,7 +5807,8 @@ mod windows_impl {
                 "build_25942757" => ("_-64Z", "_-I3W", "_-h5a"),
                 // Keyboard is `_-x3N` (InputController +0x70; its +0x58/+0x70 backrefs
                 // are typed `_-02v`/GameType). `_-x1x` shares the 0x78 size but is unrelated.
-                "build_8771a971" | "build_27349014" => ("_-U6E", "_-r1M", "_-x3N"),
+                "build_8771a971" => ("_-U6E", "_-r1M", "_-x3N"),
+                "build_27349014" => ("_-a5i", "_-4R", "_-s24"),
                 other => {
                     return Err(LiveError::Other(format!(
                         "no exact item/settings/keyboard QNames for Entity layout profile {other}"
