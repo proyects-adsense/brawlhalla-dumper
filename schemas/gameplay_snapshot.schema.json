@@ -146,7 +146,7 @@
                         },
                         "offset": {
                             "enum": [
-                                "0x214","0x21C", "0x21C",
+                                "0x214",
                                 "0x218",
                                 "0x21C"
                             ]
@@ -178,7 +178,7 @@
                         },
                         "offset": {
                             "enum": [
-                                "0x580","0x598", "0x598",
+                                "0x580",
                                 "0x598"
                             ]
                         },
@@ -214,7 +214,7 @@
                         },
                         "offset": {
                             "enum": [
-                                "0x600","0x620", "0x620",
+                                "0x600",
                                 "0x620"
                             ]
                         },
@@ -585,7 +585,7 @@
                                 "_-y25@0x260",
                                 "build_scoped@0x264",
                                 "build_scoped@0x25C",
-                                "build_scoped@0x254","build_scoped@0x2B0"
+                                "build_scoped@0x254"
                             ]
                         },
                         "stunned": {
@@ -872,7 +872,7 @@
                 "field_offset": {
                     "type": "string",
                     "enum": [
-                        "0x600","0x620", "0x620",
+                        "0x600",
                         "0x620"
                     ]
                 },
@@ -999,7 +999,7 @@
                 "roster_field_offset": {
                     "type": "string",
                     "enum": [
-                        "0x580","0x598", "0x598",
+                        "0x580",
                         "0x598"
                     ]
                 },
@@ -3906,21 +3906,21 @@
                             "game_state_flags": {
                                 "properties": {
                                     "offset": {
-                                        "enum": ["0x214","0x21C","0x21C"]
+                                        "enum": ["0x214","0x21C"]
                                     }
                                 }
                             },
                             "entity_roster": {
                                 "properties": {
                                     "offset": {
-                                        "enum": ["0x580","0x598","0x598"]
+                                        "enum": ["0x580","0x598"]
                                     }
                                 }
                             },
                             "controlled_entity": {
                                 "properties": {
                                     "offset": {
-                                        "enum": ["0x600","0x620","0x620"]
+                                        "enum": ["0x600","0x620"]
                                     }
                                 }
                             }
@@ -3932,12 +3932,12 @@
                                 "snapshot": {
                                     "properties": {
                                         "roster_field_offset": {
-                                            "enum": ["0x580","0x598","0x598"]
+                                            "enum": ["0x580","0x598"]
                                         },
                                         "controlled_entity": {
                                             "properties": {
                                                 "field_offset": {
-                                                    "enum": ["0x600","0x620","0x620"]
+                                                    "enum": ["0x600","0x620"]
                                                 }
                                             }
                                         }
@@ -3951,12 +3951,12 @@
                             "snapshot": {
                                 "properties": {
                                     "roster_field_offset": {
-                                        "enum": ["0x580","0x598","0x598"]
+                                        "enum": ["0x580","0x598"]
                                     },
                                     "controlled_entity": {
                                         "properties": {
                                             "field_offset": {
-                                                "enum": ["0x600","0x620","0x620"]
+                                                "enum": ["0x600","0x620"]
                                             }
                                         }
                                     }
@@ -4150,7 +4150,7 @@
                             "entity_status": {
                                 "properties": {
                                     "state_id": {
-                                        "const": "build_scoped@0x254","build_scoped@0x2B0"
+                                        "enum": ["build_scoped@0x254","build_scoped@0x2B0"]
                                     },
                                     "stunned": {
                                         "const": "build_scoped randomized bool @0x1F4"
