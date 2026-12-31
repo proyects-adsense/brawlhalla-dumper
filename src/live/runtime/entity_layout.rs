@@ -340,6 +340,14 @@ pub struct GameLayout {
 }
 
 impl EntityLayout {
+    pub fn camera_game_offset(&self) -> u64 {
+        if self.gameplay_abc_sha256 == BUILD_27349014_GAMEPLAY_ABC_SHA256 {
+            0x88
+        } else {
+            0x80
+        }
+    }
+
     pub fn game_layout(&self) -> GameLayout {
         if self.gameplay_abc_sha256 == BUILD_8771A971_GAMEPLAY_ABC_SHA256
             || self.gameplay_abc_sha256 == BUILD_27349014_GAMEPLAY_ABC_SHA256

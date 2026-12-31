@@ -41,7 +41,7 @@ use std::collections::BTreeSet;
 pub const GAME_ENTITIES_VECTOR_OFFSET: u64 = 0x580;
 #[cfg(test)]
 pub const GAME_CONTROLLED_ENTITY_OFFSET: u64 = 0x600;
-pub const CAMERA_GAME_OFFSET: u64 = 0x80;
+pub const CAMERA_GAME_OFFSET: u64 = 0x88;
 #[allow(dead_code)]
 pub const GAME_STATE_FLAGS_OFFSET: u64 = 0x214;
 

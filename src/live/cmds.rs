@@ -2235,7 +2235,7 @@ mod windows_impl {
             .copied()
             .collect::<std::collections::BTreeSet<_>>();
         for &c in &cameras {
-            if let Ok(g) = mem.read_u64(c + 0x80) {
+            if let Ok(g) = mem.read_u64(c + layout.camera_game_offset()) {
                 if discovered_games.contains(&g) {
                     camera_game_links.push(json!({
                         "camera": hex64(c),
@@ -2264,7 +2264,7 @@ mod windows_impl {
                     "entity_game": "0x518",
                     "gametype_entities_vector": format!("0x{:X}", layout.roster_offset),
                     "gametype_scalar_entity": format!("0x{:X}", layout.local_entity_offset),
-                    "camera_game": "0x80",
+                    "camera_game": format!("0x{:X}", layout.camera_game_offset()),
                     "vector_debug_created": format!("0x{:X}", VECTOR_DEBUG_CREATED_OFFSET),
                     "vector_atom_list_data": format!("0x{:X}", VECTOR_ATOM_LIST_DATA_OFFSET),
                     "vector_atom_list_len": format!("0x{:X}", VECTOR_ATOM_LIST_LEN_OFFSET),
